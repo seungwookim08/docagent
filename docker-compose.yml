@@ -1,0 +1,40 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: docagent-db
+    environment:
+      POSTGRES_USER: docagent
+      POSTGRES_PASSWORD: docagent_dev_2024
+      POSTGRES_DB: docagent
+    ports:
+      - "5433:5432"
+    volumes:
+      - docagent_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U docagent"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: docagent-app
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql://docagent:docagent_dev_2024@db:5432/docagent
+      EMBEDDING_PROVIDER: mock
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      LOG_LEVEL: INFO
+    volumes:
+      - ./app:/app/app
+      - ./sample_docs:/app/sample_docs
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  docagent_pgdata:

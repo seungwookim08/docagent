@@ -1,0 +1,27 @@
+# Core
+fastapi==0.115.12
+uvicorn[standard]==0.34.2
+pydantic==2.11.3
+pydantic-settings==2.9.1
+
+# Database
+sqlalchemy==2.0.41
+psycopg2-binary==2.9.10
+pgvector==0.3.6
+alembic==1.15.2
+
+# PDF Processing
+pymupdf==1.25.5
+
+# Embeddings & LLM
+openai==1.82.0
+tiktoken==0.9.0
+
+# Utilities
+python-multipart==0.0.20
+structlog==25.1.0
+httpx==0.28.1
+
+# Testing
+pytest==8.3.5
+pytest-asyncio==0.26.0
